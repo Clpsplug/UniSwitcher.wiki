@@ -1,5 +1,22 @@
-Welcome to the UniSwitcher wiki!
+# Welcome to the UniSwitcher wiki!
 
-This plugin aims to help you persist data between scenes without the power of Singletons.
+This plugin is a wrapper around Zenject's parameter propagation among scenes. With this plugin you can:
+
+* Define an entry point to a scene for better initialization handling than a bunch of `Start()`s across multiple `GameObject`s
+* Add a transition effect of your own.
 
 **WIP, will add more info**
+
+# Start from here
+
+Quickstart   - README.md may also help  
+Reverse Usage Lookup  
+
+Adding transitions
+
+# Advanced Usage
+
+Defining your own transition  
+Elegant transitions using shader!  
+
+
