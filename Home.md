@@ -17,6 +17,7 @@ Adding transitions
 # Advanced Usage
 
 [Defining your own transition](Creating-Your-Custom-Transition)  
+Adding a progress bar  
 Elegant transitions using shader!  
 
 
