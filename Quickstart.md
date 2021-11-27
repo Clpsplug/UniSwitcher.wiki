@@ -2,10 +2,8 @@
 
 These plugins are required:
 
-```
-* [Zenject](https://github.com/modesttree/Zenject) v9.1.0
-* [UniTask](https://github.com/Cysharp/UniTask) v2.0.31
-```
+* [Zenject](https://github.com/modesttree/Zenject)
+* [UniTask](https://github.com/Cysharp/UniTask)
 
 # Enable UniSwitcher in your Project
 
