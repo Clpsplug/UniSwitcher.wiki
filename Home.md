@@ -9,7 +9,7 @@ This plugin is a wrapper around Zenject's parameter propagation among scenes. Wi
 
 # Start from here
 
-Quickstart   - README.md may also help  
+[Quickstart](Quickstart) - README.md may also help  
 [Reverse Usage Lookup](Reverse-Usage-Lookup)  
 
 Adding transitions
