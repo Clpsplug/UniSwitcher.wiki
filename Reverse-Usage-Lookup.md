@@ -30,6 +30,16 @@ PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity"), new YourR
 [Inject] private YourRandomData _data;
 ```
 
+# I don't want to type the path to my Scene every time!
+
+You can add static members to your `Scene` class (the `IScene` implementation.)
+
+```csharp
+public MyScene: IScene {
+  public MyScene Scene1 => new MyScene("Assets/path/to/scene.unity");
+  ...
+```
+
 # Transition to the next scene with a transition effect
 
 For this to work, you must have a transition effect installed.  
