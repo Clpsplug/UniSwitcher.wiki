@@ -52,7 +52,7 @@ Debug.LogWarning("No main camera found for transition object. It might work in a
 
 Called when the Transition In is needed. Put the transition into the "In" state by e.g., calling SetTrigger on the Animator.
 
-## `TriggerTransitionOut<T>(Switcher.SceneTransitionConfiguration<T> config);`
+## `TriggerTransitionOut<T>(Switcher.SceneTransitionConfiguration<T> config)`
 
 Called when the Transition Out is needed, Put the transition into the "Out" state.
 
