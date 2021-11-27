@@ -16,7 +16,7 @@ Adding transitions
 
 # Advanced Usage
 
-Defining your own transition  
+[Defining your own transition](Creating-Your-Custom-Transition)  
 Elegant transitions using shader!  
 
 
