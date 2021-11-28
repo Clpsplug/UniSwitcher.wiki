@@ -12,8 +12,6 @@ This plugin is a wrapper around Zenject's parameter propagation among scenes. Wi
 [Quickstart](Quickstart) - README.md may also help  
 [Reverse Usage Lookup](Reverse-Usage-Lookup)  
 
-Adding transitions
-
 # Advanced Usage
 
 [Defining your own transition](Creating-Your-Custom-Transition)  
