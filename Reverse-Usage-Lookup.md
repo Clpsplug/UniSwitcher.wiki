@@ -3,7 +3,7 @@ If you are having trouble, check if you have followed everything on that instruc
 
 This page assumes you have done that, and your `IScene` implementation is called `Scene` in your project.
 
-# Change the scene to another
+# Change the Scene to another
 
 Call `PerformSceneTransition` on `ChangeScene`:
 
@@ -21,13 +21,25 @@ PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity")));
 
 # Pass value to the destination scene
 
-Put your data in the second argument - it will be available as an `[Inject]` variable for the scripts in the next scene.
+Put your data in the second argument - it will be available as an `[Inject]` variable for the scripts in the next Scene.
 
 ```csharp
 PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity"), new YourRandomData(12345)));
 
-// In the scripts on the next scene, if you write this, your data will appear in the property `_data`.
+// In the scripts on the next Scene, if you write this, your data will appear in the property `_data`.
 [Inject] private YourRandomData _data;
+```
+
+# I want to playtest the Scene directly that requires data but it crashes
+
+If you directly playtest the Scene that requires data from another Scene, you may experience an immediate crash.  
+The crash is because of the `[Inject]` attribute.  
+If you want to test a scene directly, use the `[InjectOptional]` attribute instead.
+
+```csharp
+// This will prevent your Scene from crashing if playtested directly, but the `_data` will be `null.`
+// You'll want to provide your test data somewhere instead.
+[InjectOptional] private YourRandomData _data;
 ```
 
 # I don't want to type the path to my Scene every time!
@@ -40,7 +52,7 @@ public MyScene: IScene {
   ...
 ```
 
-# Transition to the next scene with a transition effect
+# Transition to the next Scene with a transition effect
 
 For this to work, you must have a transition effect installed.  
 If you use the default `UniSwitcherInstaller,` you will automatically use the sample implementation of 
