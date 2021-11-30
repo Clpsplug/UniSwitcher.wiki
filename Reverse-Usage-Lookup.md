@@ -71,7 +71,7 @@ PerformSceneTransition(
 
 # 🔄 Show a Progress Bar
 
-For this to work, you must implement a progress bar using `ProgressDisplayController,`  
+For this to work, you must [implement a progress bar using `ProgressDisplayController,`](../Display-Progress-Bar)  
 which must be referenced from the `Switcher`'s `sceneProgressBarController.`
 
 As long as it is referenced from the `Switcher,` the progress bar will automatically appear for all the transitions.
