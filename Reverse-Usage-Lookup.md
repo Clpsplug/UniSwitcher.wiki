@@ -102,7 +102,7 @@ PerformSceneTransition(
 > The interval you specify is the one between the time of triggering `PerformSceneTransition` and the start of your transition effect,
 > not the actual scene switch.
 
-## ⚠️ I want to suppress warnings on `PerformSceneTransition`!
+# ⚠️ I want to suppress warnings on `PerformSceneTransition`!
 
 Append `.Forget(Debug.LogException)` to the call. These warnings are because `PerformSceneTransition` is an async, `UniTask` method.
 Also, adding it is recommended since you can safely log exceptions should one get thrown.
