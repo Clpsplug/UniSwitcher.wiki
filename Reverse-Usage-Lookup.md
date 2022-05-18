@@ -1,5 +1,5 @@
-First of all, **[follow the quickstart](../Quickstart);** The quickstart gets you ready to use UniSwitcher.  
-If you are having trouble, check if you have followed everything on that instructions. 
+First thing first, **[follow the quickstart](../Quickstart);** The quickstart gets you ready to use UniSwitcher.  
+If you have trouble, check if you have followed everything on the instructions. 
 
 This page assumes you have done that, and your `IScene` implementation is called `Scene` in your project.
 
@@ -30,7 +30,7 @@ PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity"), new YourR
 [Inject] private YourRandomData _data;
 ```
 
-# 🛑 I want to playtest the Scene directly, but it crashes b/c it is missing required data
+# 🛑 I want to playtest the Scene directly, but it crashes b/c it is missing the required data from another scene!
 
 If you directly playtest the Scene that requires data from another Scene, you may experience an immediate crash.  
 The crash is because of the `[Inject]` attribute.  
@@ -41,6 +41,23 @@ If you want to test a scene directly, use the `[InjectOptional]` attribute inste
 // You'll want to provide your test data somewhere instead.
 [InjectOptional] private YourRandomData _data;
 ```
+
+**[1.2+]** If your Scene runs some initialization code using `ISceneEntryPoint.Fire()`,
+use this marker class to check if you are trying to playtest the Scene directly. 
+It does NOT have to be defined in `Switcher` to function.
+
+```csharp
+// MUST be [InjectOptional]
+[InjectOptional] StartedFromAnotherSceneMarker _marker;
+```
+
+Check this value of the member:
+
+```csharp
+_marker.HasStartedByAnotherScene()
+```
+
+`false` from this method means that this is the first Scene in that Play Mode session. If you get `false,` you should manually run the initialization code for that Scene, should there be any.
 
 # ✏️ I don't want to type the path to my Scene every time!
 
@@ -101,6 +118,21 @@ PerformSceneTransition(
 > **[NOTE]**  
 > The interval you specify is the one between the time of triggering `PerformSceneTransition` and the start of your transition effect,
 > not the actual scene switch.
+
+# ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
+
+You can try implementing your initialization code in `Switcher` as `async` function and `await WaitForTransitionReady().`  
+This will pause the execution of your method until the transition is complete.
+Unfortunately, this needs to be done in your `Switcher` class implementation.
+
+```csharp
+public class Controller: Switcher {
+    public async UniTask EntryPoint() {
+        await WaitForTransitionReady();
+        // Place animation code and whatnot - it won't be run until the transition is ready.
+    }
+}
+```
 
 # ⚠️ I want to suppress warnings on `PerformSceneTransition`!
 
