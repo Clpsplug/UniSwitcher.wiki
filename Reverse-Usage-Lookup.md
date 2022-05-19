@@ -3,7 +3,7 @@ If you have trouble, check if you have followed everything on the instructions.
 
 This page assumes you have done that, and your `IScene` implementation is called `Scene` in your project.
 
-# ➡️ Change the Scene to another
+## ➡️ Change the Scene to another
 
 Call `PerformSceneTransition` on `ChangeScene`:
 
@@ -11,7 +11,7 @@ Call `PerformSceneTransition` on `ChangeScene`:
  PerformSceneTransition(ChangeScene(new Scene("path/to/your/scene.unity")));
 ```
 
-# ➕ Additively load a scene
+## ➕ Additively load a scene
 
 Call `PerformSceneTransition` on `AddScene`:
 
@@ -19,7 +19,7 @@ Call `PerformSceneTransition` on `AddScene`:
 PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity")));
 ```
 
-# 🔢 Pass a value to the destination scene
+## 🔢 Pass a value to the destination scene
 
 Put your data in the second argument - it will be available as an `[Inject]` variable for the scripts in the next Scene.
 
@@ -30,7 +30,7 @@ PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity"), new YourR
 [Inject] private YourRandomData _data;
 ```
 
-# 🛑 I want to playtest the Scene directly, but it crashes b/c it is missing the required data from another scene!
+## 🛑 I want to playtest the Scene directly, but it crashes b/c it is missing the required data from another scene!
 
 If you directly playtest the Scene that requires data from another Scene, you may experience an immediate crash.  
 The crash is because of the `[Inject]` attribute.  
@@ -59,7 +59,7 @@ _marker.HasStartedByAnotherScene()
 
 `false` from this method means that this is the first Scene in that Play Mode session. If you get `false,` you should manually run the initialization code for that Scene, should there be any.
 
-# ✏️ I don't want to type the path to my Scene every time!
+## ✏️ I don't want to type the path to my Scene every time!
 
 You can add static members to your `Scene` class (the `IScene` implementation.)
 
@@ -69,7 +69,7 @@ public MyScene: IScene {
   ...
 ```
 
-# ✨ Transition to the next Scene with a transition effect
+## ✨ Transition to the next Scene with a transition effect
 
 For this to work, you must have a transition effect installed.  
 If you use the default `UniSwitcherInstaller,` you will automatically use the sample implementation of 
@@ -86,14 +86,14 @@ PerformSceneTransition(
 );
 ```
 
-# 🔄 Show a Progress Bar
+## 🔄 Show a Progress Bar
 
 For this to work, you must [implement a progress bar using `ProgressDisplayController,`](../Display-Progress-Bar)  
 which must be referenced from the `Switcher`'s `sceneProgressBarController.`
 
 As long as it is referenced from the `Switcher,` the progress bar will automatically appear for all the transitions.
 
-# 🛑 My progress bar is showing even on Additive scene load, and I don't want it
+## 🛑 My progress bar is showing even on Additive scene load, and I don't want it
 
 Call `HideProgressBar()`.
 
@@ -104,7 +104,7 @@ PerformSceneTransition(
 );
 ```
 
-# ⌚ I want to delay the transition after triggering it
+## ⌚ I want to delay the transition after triggering it
 
 Use `After` on `ChangeScene`.
 
@@ -119,7 +119,7 @@ PerformSceneTransition(
 > The interval you specify is the one between the time of triggering `PerformSceneTransition` and the start of your transition effect,
 > not the actual scene switch.
 
-# ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
+## ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
 
 You can try implementing your initialization code in `Switcher` as `async` function and `await WaitForTransitionReady().`  
 This will pause the execution of your method until the transition is complete.
@@ -134,7 +134,7 @@ public class Controller: Switcher {
 }
 ```
 
-# ⚠️ I want to suppress warnings on `PerformSceneTransition`!
+## ⚠️ I want to suppress warnings on `PerformSceneTransition`!
 
 Append `.Forget(Debug.LogException)` to the call. These warnings are because `PerformSceneTransition` is an async, `UniTask` method.
 Also, adding it is recommended since you can safely log exceptions should one get thrown.
