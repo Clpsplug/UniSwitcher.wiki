@@ -11,6 +11,7 @@ This plugin is a wrapper around Zenject's parameter propagation among scenes. Wi
 
 [Quickstart](Quickstart)  
 [Reverse Usage Lookup](Reverse-Usage-Lookup)  
+[Scene Initialization using UniSwitcher](Scene-Initialization-using-UniSwitcher)
 
 # Advanced Usage
 
