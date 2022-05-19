@@ -1,6 +1,6 @@
 To get the full potential of UniSwitcher, definitely create a transition effect!
 
-# What the Transition Effect for UniSwitcher looks like
+## What the Transition Effect for UniSwitcher looks like
 
 The transition effect for UniSwitcher must check all the following boxes.
 
@@ -13,7 +13,7 @@ The transition effect for UniSwitcher must check all the following boxes.
 
 -----
 
-# Enum `TransitionState`
+## Enum `TransitionState`
 
 In UniSwitcher, the Transition is defined in four states, which is defined in the `TransitionState` enum.
 
@@ -27,18 +27,18 @@ In UniSwitcher, the Transition is defined in four states, which is defined in th
 The transition effect **must** be able to handle those states correctly.  
 For example, you could have an Animator which has the four states above as its Animator state.
 
-# Interface `ITransitionBackgroundController`
+## Interface `ITransitionBackgroundController`
 
 Your transition effect must have a script that implements this interface (and extends `MonoBehaviour.`)
 
 For an example implementation, check out `Assets/Plugins/UniSwitcher/Sample/TransitionBackgroundController.cs`.
 
-## `DetectMainCamera()`
+### `DetectMainCamera()`
 
-### When is it called?
+#### When is it called?
 When a new Scene is loaded (non-additively.)
 
-### What should I do here?
+#### What should I do here?
 If your Canvas is using `Screen space - Camera` mode, you need to poll the current `Camera.main` and 
 update the canvas camera to that one.  
 Otherwise, you can leave this method as a no-op.
@@ -54,29 +54,29 @@ if (mainCamera != null)
 Debug.LogWarning("No main camera found for transition object. It might work weirdly");
 ```
 
-## `TriggerTransitionIn<T>(Switcher.SceneTransitionConfiguration<T> config)`
+### `TriggerTransitionIn<T>(Switcher.SceneTransitionConfiguration<T> config)`
 
-### When is it called?
+#### When is it called?
 When the Transition In is needed. 
 
-### What should I do here?
+#### What should I do here?
 Put the Transition into the "In" state by, e.g., calling SetTrigger on the Animator.
 
-## `TriggerTransitionOut<T>(Switcher.SceneTransitionConfiguration<T> config)`
+### `TriggerTransitionOut<T>(Switcher.SceneTransitionConfiguration<T> config)`
 
-### When is it called?
+#### When is it called?
 When the Transition Out is needed.
 
-### What should I do here?
+#### What should I do here?
 Put the Transition into the "Out" state.
 
-## `IsTransitionAllowed()`
+### `IsTransitionAllowed()`
 
-### When is it called?
+#### When is it called?
 * When the `Switcher` tries to start a scene change.
 * When the `Switcher` tries to load the next scene.
 
-### What should I do here?
+#### What should I do here?
 This one is super important! This method tells UniSwitcher if it is okay to trigger the following transition effects.  
 Usually, it is enough that you check if the transition state is `Ready` or `Wait.`
 
@@ -84,12 +84,12 @@ Usually, it is enough that you check if the transition state is `Ready` or `Wait
 return GetTransitionState() == TransitionState.Ready || GetTransitionState() == TransitionState.Wait;
 ```
 
-## `GetTransitionState()`
+### `GetTransitionState()`
 
-### When is it called?
+#### When is it called?
 * Used for `IsTransitionAllowed().`
 
-### What should I do here?
+#### What should I do here?
 Report the current transition state as `TransitionState` enum. 
 This probably requires polling your Animator, such as:
 
@@ -100,9 +100,9 @@ if (stateHash == Animator.StringToHash("Base Layer.TransitionIn")) {
 } else if ( // and so on
 ```
 
-## `ForceTransitionWait()`
+### `ForceTransitionWait()`
 
-### When is it called?
+#### When is it called?
 Called for a rare case where you want to force the transition state to `Wait` state.  
 
 > **[TIP]**  
