@@ -19,7 +19,7 @@ public async UniTask Fire() {
 You may have noticed that this is an `async` method. This implementation is to hold the transition while the initialization code runs.  
 In other words, if you enable transitions, the user **will not** see the scene below until this method finishes running.
 
-If your initialization code does not have to be asynchronous, you may receive a warning to remove `async.`  
+If your initialization code does not have to be asynchronous, you may receive a warning to remove `async.` You must _not_ remove `async` from the `Fire()` method as it is mandatory.  
 To avoid this warning, you do *not* have to make it async forcibly; instead, add UniTask no-op code such as `await UniTask.Yield();` or `await UniTask.Delay(TimeSpan.Zero)` **after** your initialization code.
 
 ```csharp
@@ -38,8 +38,8 @@ Any unhandled exception can be caught in the `OnFailure(Exception)` method of th
 This method is mainly meant for development purposes.
 Return `true` if the data look valid.
 
-If you return `false,` **it will throw an unhandled `ArgumentException.`**  
-This means **the game may lock up!**
+If you return `false,` **it will throw an unhandled `ArgumentException,`**  
+which means **the game may lock up!**
 
 (The ability to allow the code to catch this exception is discussed.)
 
