@@ -18,4 +18,4 @@ This plugin is a wrapper around Zenject's parameter propagation among scenes. Wi
 [Defining your own transition](Creating-Your-Custom-Transition)  
 [Adding a progress bar](Display-Progress-Bar)  
 Elegant transitions using shader!  
-Extending the Scene Transition Configuration  
+[Extending the Scene Transition Configuration](Extending-the-Scene-Transition-Configuration)
