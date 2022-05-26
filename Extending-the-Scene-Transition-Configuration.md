@@ -2,7 +2,7 @@ You mcan extend the `Switcher.SceneTransitionConfiguration` class.
 
 ## Why?
 
-Extending the configuration class will enable you to control your transition effect. Sometimes, you may want to trigger a different transitions depending on where you trigger a transition. By extending the config, you can save retrieve a flag to control the transition in your [`ITransitionBackgroundController`](../Creating-Your-Custom-Transition) implementation.
+Extending the configuration class will enable you to control your transition effect. Sometimes, you may want to trigger a different transitions depending on where you trigger a transition. By extending the config, you can save retrieve a flag to control the transition in your [`ITransitionBackgroundController`](Creating-Your-Custom-Transition) implementation.
 
 ## Where is this accessible?
 
