@@ -19,13 +19,24 @@ In UniSwitcher, the Transition is defined in four states, which is defined in th
 
 |State Name|Description|
 |:---:|:---|
-|Ready|The Transition is not started, i.e., waiting. This one is the default state. <br/>When the "Out" state ends, it automatically switches to this state.|
-|In|Requires a direct interaction to switch to this state. <br/>This is where the previous scene is starting to get covered with the transition screen.|
-|Wait|When the "In" state ends, the transition state automatically switches to this state.<br/>The user only sees the transition screen.|
-|Out|Requires a direct interaction to switch to this state. <br/>This is where the next scene is starting to appear below the transition screen.|
+|Ready|The Transition is not started, i.e., ready for deployment. This one is the default state.|
+|In|This is where the previous scene is getting covered with the transition screen.|
+|Wait|The user only sees the transition screen.|
+|Out|This is where the next scene starts to appear below the transition screen.|
+
+### How do the states change?
+(This diagram is here until GitHub Wiki supports mermaid notations)  
+![Diagram](https://mermaid.ink/img/pako:eNp90M9qwkAQBvBXGeYgCvoCKRSi8eCppQZ6yHqYZifJUDNrN7uUoL57E_9gL-1tGL758TFHLJ1lTLDau--yIR8gz4wCpMUbk-13sFg8nwzmnrSTIE4h91LX7NnCRw-v7Cvn223Jyo_MdGbwBMtio7vRWt6QyVd04ekXJXpdAam0dFlVotI1bEdgVbyThAuxuhGb7nGe7ofObKczmEzg0gDWGnx_cKLhDnXgo6poPYJZ8RKvXvZXJRfDv51SnGPLviWxw9eOo2UwNNyywWQYLflPg0bPQy4eLAVeWwnOY1LRvuM5Ugxu22uJSfCR76FMqPbU3lLnH0R1jUI)
+```mermaid
+flowchart TD
+  A[Ready] -->|"Transition Triggered by PerformSceneTransition()"| B[In]
+  B -->|"&quot;Transition in&quot; animation finished"| C[Wait]
+  C -->|"IsTransitionAllowed() && Scene Entrypoint finishes running"| D[Out]
+  D -->|"&quot;Transition out&quot; animation finished"| A
+```
 
 The transition effect **must** be able to handle those states correctly.  
-For example, you could have an Animator which has the four states above as its Animator state.
+For example, you could have an Animator with the four states above as its Animator state.
 
 ## Interface `ITransitionBackgroundController`
 
@@ -103,9 +114,9 @@ if (stateHash == Animator.StringToHash("Base Layer.TransitionIn")) {
 ### `ForceTransitionWait()`
 
 #### When is it called?
-Called for a rare case where you want to force the transition state to `Wait` state.  
+Called for a rare case where you want to force the transition state to the `Wait` state.  
 
 > **[TIP]**  
-> You could create a transition in your Animator so that you can handle this case, but 
+> You could create a transition in your Animator to handle this case, but 
 > this is only called when `Switcher.ForceTransitionWait`. 
 > If you are not using that, you can implement this method as a no-op.
