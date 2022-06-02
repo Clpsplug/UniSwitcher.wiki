@@ -30,7 +30,7 @@ After that, or if you already are using Zenject, start from here:
       { }
   }
   ```
-1. In the file above, you will want to add your Scenes that is in your game:
+1. In the file above, you will want to add the Scenes that are in your game like this; it should be a static property:
   ```csharp
   public static Scene FirstScene => new Scene("Assets/Scenes/SampleScene.unity");
   ```
