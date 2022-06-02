@@ -5,6 +5,13 @@ These plugins are required:
 * [Zenject](https://github.com/modesttree/Zenject)
 * [UniTask](https://github.com/Cysharp/UniTask)
 
+If you install UniSwitcher using UPM, they will be included automatically.
+
+> [NOTE]  
+> If you have been using these plugins from the "Plugins" folder, you will run into issues  
+> because they and the ones that UniSwitcher pulls via UPM clash with each other.  
+> If this happens, you will need to remove the dependency from the "Plugins" folder.
+
 # Enable UniSwitcher in your Project
 
 If you have not used Zenject in this project, follow the next steps:
