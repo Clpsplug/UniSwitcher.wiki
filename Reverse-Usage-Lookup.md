@@ -1,4 +1,4 @@
-First thing first, **[follow the quickstart](../Quickstart);** The quickstart gets you ready to use UniSwitcher.  
+First thing first, **[follow the quickstart](Quickstart);** The quickstart gets you ready to use UniSwitcher.  
 If you have trouble, check if you have followed everything on the instructions. 
 
 This page assumes you have done that, and your `IScene` implementation is called `Scene` in your project.
