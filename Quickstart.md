@@ -7,25 +7,32 @@ These plugins are required:
 
 # Enable UniSwitcher in your Project
 
+If you have not used Zenject in this project, follow the next steps:
 1. In all the scenes, **place `Scene Context`** by [GameObject] > [Zenject] > [Scene Context].  
    You don't have to do anything on it - place it and leave it.
 1. **[Create `Project Context`](https://github.com/modesttree/Zenject#global-bindings-using-project-context)** in `Resources` folder.
+
+After that, or if you already are using Zenject, start from here:
 1. **Attach `UniSwitcherInstaller`** to `Project Context` as a component.  
    The component comes pre-filled with the default implementations of UniSwitcher components.
 1. **Drag that component in the `Mono Installers` list in the `Project Context` component.**
-1. Copy the following into a new file. This is how UniSwitcher handles Scenes.
+1. Copy the following into a new file. **This is where you write your Scene definitions!**
   ```csharp
   using UniSwitcher.Domain;
-  public class MyScene: IScene {
-    private readonly string _rawValue;
-    public MyScene(string rawValue) {
-      _rawValue = rawValue;
-    }
-    
-    public string GetRawValue() {
-      return _rawValue;
-    }
+
+  public class Scene: BaseScene
+  {
+      ///////////////////////////////////////
+      // WRITE YOUR SCENE DEFINITION HERE! //
+      ///////////////////////////////////////
+
+      private Scene(string rawValue) : base(rawValue)
+      { }
   }
+  ```
+1. In the file above, you will want to add your Scenes that is in your game:
+  ```csharp
+  public static Scene FirstScene => new Scene("Assets/Scenes/SampleScene.unity");
   ```
 
 # Change the Scene
@@ -47,8 +54,6 @@ To change the scene, call this:
 
 ```csharp
 PerformSceneTransition(
-  ChangeScene(
-    new MyScene("Assets/path/to/scene.unity")
-  )
+  ChangeScene(Scene.FirstScene)
 );
 ```
