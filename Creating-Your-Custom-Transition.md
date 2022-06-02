@@ -111,12 +111,16 @@ if (stateHash == Animator.StringToHash("Base Layer.TransitionIn")) {
 } else if ( // and so on
 ```
 
+> [TIP]  
+> `StringToHash` can be allocation intensive.  
+> Cache the hash value as a property to avoid large GC.
+
 ### `ForceTransitionWait()`
 
 #### When is it called?
 Called for a rare case where you want to force the transition state to the `Wait` state.  
 
 > **[TIP]**  
-> You could create a transition in your Animator to handle this case, but 
-> this is only called when `Switcher.ForceTransitionWait`. 
+> You could create a transition in your Animator to handle this case,  
+> but this is only called when `Switcher.ForceTransitionWait`.  
 > If you are not using that, you can implement this method as a no-op.
