@@ -5,18 +5,18 @@ This page assumes you have done that, and your `IScene` implementation is called
 
 ## ➡️ Change the Scene to another
 
-Call `PerformSceneTransition` on `ChangeScene`:
+Call `PerformSceneTransition` on `ChangeScene`. You need to add your scene definition to your `BaseScene` implementation:
 
 ```csharp
- PerformSceneTransition(ChangeScene(new Scene("path/to/your/scene.unity")));
+ PerformSceneTransition(ChangeScene(Scene.FirstScene));
 ```
 
 ## ➕ Additively load a scene
 
-Call `PerformSceneTransition` on `AddScene`:
+Call `PerformSceneTransition` on `AddScene`. You need to add your scene definition to your `BaseScene` implementation:
 
 ```csharp
-PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity")));
+PerformSceneTransition(AddScene(Scene.SecondScene));
 ```
 
 ## 🔢 Pass a value to the destination scene
@@ -24,7 +24,7 @@ PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity")));
 Put your data in the second argument - it will be available as an `[Inject]` variable for the scripts in the next Scene.
 
 ```csharp
-PerformSceneTransition(AddScene(new Scene("path/to/your/scene.unity"), new YourRandomData(12345)));
+PerformSceneTransition(AddScene(Scene.NextScene, new YourRandomData(12345)));
 
 // In the scripts on the next Scene, if you write this, your data will appear in the property `_data`.
 [Inject] private YourRandomData _data;
@@ -59,14 +59,23 @@ _marker.HasStartedByAnotherScene()
 
 `false` from this method means that this is the first Scene in that Play Mode session. If you get `false,` you should manually run the initialization code for that Scene, should there be any.
 
-## ✏️ I don't want to type the path to my Scene every time!
+## ✏️ How do I add scene definitions to my `BaseScene` implementation?
 
-You can add static members to your `Scene` class (the `IScene` implementation.)
+Add static members to it.
 
 ```csharp
-public MyScene: IScene {
-  public MyScene Scene1 => new MyScene("Assets/path/to/scene.unity");
+public Scene: BaseScene {
+  public Scene Scene1 => new Scene("Assets/path/to/scene.unity");
   ...
+```
+
+If you want to specify the scene path in full, add a `Create` method; we made the `BaseScene`'s constructor `protected` 
+for a reason (the static property approach is simpler,) but you can still take this approach.
+
+```csharp
+  public static Scene Create(string path) {
+     return new Scene(path);
+  }
 ```
 
 ## ✨ Transition to the next Scene with a transition effect
@@ -81,7 +90,7 @@ After that, call `WithTransitionEffect()` on `ChangeScene`.
 
 ```csharp
 PerformSceneTransition(
-    AddScene(new Scene("path/to/your/scene.unity"))
+    AddScene(Scene.DestinationScene)
         .WithTransitionEffect()
 );
 ```
@@ -99,7 +108,7 @@ Call `HideProgressBar()`.
 
 ```csharp
 PerformSceneTransition(
-    AddScene(new Scene("path/to/your/scene.unity"))
+    AddScene(Scene.DialogScene)
         .HideProgressBar()
 );
 ```
@@ -110,14 +119,14 @@ Use `After` on `ChangeScene`.
 
 ```csharp
 PerformSceneTransition(
-    AddScene(new Scene("path/to/your/scene.unity"))
+    AddScene(Scene.DelayedScene)
         .After(5) // after 5 seconds
 );
 ```
 
 > **[NOTE]**  
-> The interval you specify is the one between the time of triggering `PerformSceneTransition` and the start of your transition effect,
-> not the actual scene switch.
+> The interval you specify is the one between the time of triggering `PerformSceneTransition`  
+> and the start of your transition effect, not the actual scene switch.
 
 ## ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
 
@@ -140,9 +149,8 @@ Append `.Forget(Debug.LogException)` to the call. These warnings are because `Pe
 Also, adding it is recommended since you can safely log exceptions should one get thrown.
 
 ```csharp
-PerformSceneTransition(new MyScene("path/to/scene.unity")).Forget(Debug.LogException);
+PerformSceneTransition(Scene.SampleScene).Forget(Debug.LogException);
 ```
-
 
 
 More reverse usage lookup is TODO.
