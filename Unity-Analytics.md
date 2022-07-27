@@ -1,11 +1,18 @@
-This plugin supports Unity Analytics. When UniSwitcher detects that UA is enabled, it will send the 'ScreenVisit' event whenever `PerformSceneTransition` is called.    
+## :warning: [NOTE] :warning:
+This page describes the **legacy, deprecated Unity Analytics** that no longer accepts integration of new projects.  
+UniSwitcher was equipped with the ability to send the event for each completed screen transition by using the "ScreenVisit" event in the deprecated Unity Analytics event set. However, with the new Unity Gaming Service Analytics, such event name is no longer the standard.   
+Although UniSwitcher currently does not support the new Analytics, I'm investigating it. Unfortunately, there is no ETA for the official support for now.
+
+---
+
+This plugin supports Unity Analytics. When UniSwitcher detects UA is enabled, it will send the 'ScreenVisit' event whenever `PerformSceneTransition` is called.    
 If you want to track scene switch events, it is _strongly recommended_ to add `UniSwitcher.Domain.IReportable` to your `BaseScene` implementation.
 
 ## But why?
 
-Unity Analytics has a [rate limit](https://docs.unity3d.com/Manual/UnityAnalyticsEventLimits.html) on the number of events sent per set amount of time.  
-Since UniSwitcher reports every scene change (its destination) using `AnalyticsEvent.ScreenVisit` by default, too many scene changes in a short period of time can easily cause the game to hit the rate limit. Such change can occur if you implement, e.g., a dialog scene that can occur multiple times.  
-By implementing `IReportable`, you can suppress the scene transition event being sent to Unity Analytics.
+Unity Analytics has a [rate limit](https://docs.unity3d.com/Manual/UnityAnalyticsEventLimits.html) on the number of events sent per set time.  
+Since UniSwitcher reports every scene change (its destination) using `AnalyticsEvent.ScreenVisit` by default, too many scene changes in a short period can easily cause the game to hit the rate limit. Such change can occur if you implement, e.g., a dialog scene that can occur multiple times.  
+By implementing `IReportable`, you can suppress the scene transition event sent to Unity Analytics.
 
 ## Implementing `IReportable`
 
@@ -32,7 +39,7 @@ public class Scene: BaseScene, IReportable
 
     /// <summary>
     /// Scenes you DON'T want to send analytics reports about
-    /// because e.g. it can be loaded in quick succession.
+    /// because, e.g., it can be loaded in quick succession.
     /// NOTE: This is just one way to implement this behavior;
     ///       if you have a better idea, you may use it instead.
     /// </summary>
