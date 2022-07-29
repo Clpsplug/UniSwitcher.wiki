@@ -3,15 +3,15 @@ Got a "Heads up!" warning and you ended up here? Scroll all the way down for you
 ```
 
 ## :warning: [NOTE] :warning:
-This page describes the **legacy, deprecated Unity Analytics** that no longer accepts integration of new projects.  
-UniSwitcher was equipped with the ability to send the event for each completed screen transition by using the "ScreenVisit" event in the deprecated Unity Analytics event set. However, with the new Unity Gaming Service (UGS) Analytics, such event name is no longer the standard.  
- 
-Although a pre-release, UniSwitcher 1.2.3 supports the new UGS Analytics. Please refer to [this page](UGS-Analytics) for information about tracking Scene changes by UniSwitcher by the new Analytics.
+* This page describes the **legacy, deprecated Unity Analytics (UA)** that no longer accepts integration of new projects.  
+  * If you haven't linked your project to Unity Analytics by June 22, 2021, this is ***not*** the page you are looking for. 
+    * UniSwitcher 1.2.3 and later supports the new analytics system that succeeded UA. Please refer to [this page](UGS-Analytics) for information about tracking Scene changes by UniSwitcher by the new Analytics.
+  * If you have, you may read on to start tracking scene changes, but keep in mind that [Unity will eventually shut down this legacy system](https://forum.unity.com/threads/unity-analytics-faqs.1186165/) and it is recommended that you migrate to UGS Analytics.
 
 ---
 
-This plugin supports Unity Analytics. When UniSwitcher detects UA is enabled, it will send the 'ScreenVisit' event whenever `PerformSceneTransition` is called.    
-If you want to track scene switch events, it is _strongly recommended_ to add `UniSwitcher.Domain.IReportable` to your `BaseScene` implementation.
+This plugin supports Unity Analytics. When UniSwitcher detects UA is enabled, it can send the 'ScreenVisit' event whenever `PerformSceneTransition` is called.    
+If you want to track scene switch events, you need to add `UniSwitcher.Domain.IReportable` to your `BaseScene` implementation.
 
 ## But why?
 
