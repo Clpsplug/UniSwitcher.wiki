@@ -26,13 +26,13 @@ Put your data in the second argument - it will be available as an `[Inject]` var
 ```csharp
 PerformSceneTransition(AddScene(Scene.NextScene, new YourRandomData(12345)));
 
-// In the scripts on the next Scene, if you write this, your data will appear in the property `_data`.
+// In the scripts on the next Scene, your data will appear in the property `_data` if you write this.
 [Inject] private YourRandomData _data;
 ```
 
-## 🛑 I want to playtest the Scene directly, but it crashes b/c it is missing the required data from another scene!
+## 🛑 I want to enter Play Mode directly, but the Scene crashes b/c it is missing the required data from another Scene!
 
-If you directly playtest the Scene that requires data from another Scene, you may experience an immediate crash.  
+If you directly enter Play Mode into a Scene that requires data from another Scene, you may experience an immediate crash.  
 The crash is because of the `[Inject]` attribute.  
 If you want to test a scene directly, use the `[InjectOptional]` attribute instead.
 
@@ -42,9 +42,12 @@ If you want to test a scene directly, use the `[InjectOptional]` attribute inste
 [InjectOptional] private YourRandomData _data;
 ```
 
-**[1.2+]** If your Scene runs some initialization code using `ISceneEntryPoint.Fire()`,
-use this marker class to check if you are trying to playtest the Scene directly. 
-It does NOT have to be defined in `Switcher` to function.
+## 🛑 I want to playtest the Scene directly, but it cannot run my scene initialization code!
+
+Some scenes may depend on the previous scene calling `PerformSceneTransition` into them and triggering `ISceneEntryPoint.Fire()`.
+However, it is impossible to enter Play Mode into such Scenes directly and expect `Fire()` to run.
+To force the initialization code to run, create a property with the type of marker class `StartedFromAnotherSceneMarker` to check if you are trying to playtest the Scene directly. 
+This property does NOT have to be defined in the `Switcher` class to function; it can be in other MonoBehaviours.
 
 ```csharp
 // MUST be [InjectOptional]
@@ -69,8 +72,7 @@ public Scene: BaseScene {
   ...
 ```
 
-If you want to specify the scene path in full, add a `Create` method; we made the `BaseScene`'s constructor `protected` 
-for a reason (the static property approach is simpler,) but you can still take this approach.
+If you want to specify the scene path in full, add a `Create` method; we made the `BaseScene`'s constructor `protected` for a reason (the static property approach is more straightforward.)
 
 ```csharp
   public static Scene Create(string path) {
@@ -130,9 +132,9 @@ PerformSceneTransition(
 
 ## ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
 
-You can try implementing your initialization code in `Switcher` as `async` function and `await WaitForTransitionReady().`  
-This will pause the execution of your method until the transition is complete.
-Unfortunately, this needs to be done in your `Switcher` class implementation.
+You can try implementing your initialization code in `Switcher` as an `async` function and `await WaitForTransitionReady().`  
+It will pause the execution of your method until the transition is complete.
+Unfortunately, this must be done in your `Switcher` class implementation.
 
 ```csharp
 public class Controller: Switcher {
