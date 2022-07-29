@@ -2,7 +2,8 @@ To get the full potential of UniSwitcher, definitely create a transition effect!
 
 ## What the Transition Effect for UniSwitcher looks like
 
-The transition effect for UniSwitcher must check all the following boxes.
+A transition effect in UniSwitcher **exists as a GameObject in your game.** 
+It must check all the following boxes.
 
 -----
 
@@ -50,7 +51,7 @@ For an example implementation, check out `Assets/Plugins/UniSwitcher/Sample/Tran
 When a new Scene is loaded (non-additively.)
 
 #### What should I do here?
-If your Canvas is using `Screen space - Camera` mode, you need to poll the current `Camera.main` and 
+If your Canvas on your transition effect GameObject is using `Screen space - Camera` mode, you need to poll the current `Camera.main` and 
 update the canvas camera to that one.  
 Otherwise, you can leave this method as a no-op.
 
