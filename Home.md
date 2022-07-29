@@ -15,7 +15,7 @@ This plugin is a wrapper around Zenject's parameter propagation among scenes. Wi
 
 # Advanced Usage
 
-[Unity Gaming Services (UGS) Analytics](UGS-Analytics) / Legacy [Unity Analytics](Unity-Analytics)  
+Track "player visited a scene" event to [Unity Gaming Services (UGS) Analytics](UGS-Analytics) or Legacy [Unity Analytics](Unity-Analytics)  
 [Defining your own transition](Creating-Your-Custom-Transition)  
 [Adding a progress bar](Display-Progress-Bar)  
 Elegant transitions using shader!  
