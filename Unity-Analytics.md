@@ -1,3 +1,7 @@
+```
+Got a "Heads up!" warning and you ended up here? Scroll all the way down for your solution.
+```
+
 ## :warning: [NOTE] :warning:
 This page describes the **legacy, deprecated Unity Analytics** that no longer accepts integration of new projects.  
 UniSwitcher was equipped with the ability to send the event for each completed screen transition by using the "ScreenVisit" event in the deprecated Unity Analytics event set. However, with the new Unity Gaming Service (UGS) Analytics, such event name is no longer the standard.  
@@ -52,3 +56,30 @@ public class Scene: BaseScene, IReportable
     }
 }
 ```
+
+## :question: I received a _"Heads up!"_ warning from this plugin, and was sent to this page. What is this?
+
+This plugin can send Analytics events to Unity Analytics when Scene transitions occur. 
+You received this message because UniSwitcher detected the "Analytics Library" package in your Unity project. 
+
+:arrow_down: Choose the headings that best describe your situation, and follow the instructions to get rid of this message. :arrow_down:
+
+### :one: I did not mean to use such analysis; There is currently no plan to integrate analysis events.
+
+In this case, it is best that you remove the "Analytics Library" package (`com.unity.analytics`) entirely from your Unity project.  
+Use Package Manager to remove it.
+
+### :two: I use UGS Analytics to track other events, but I don't need to record "Scene visited" events.
+
+In this case, you can suppress the _"Heads up!"_ message by overriding this member in your `BaseScene` class.
+
+```csharp
+public class MyScene: BaseScene {
+    // Set this member to true to suppress the message entirely.
+    public override bool SuppressEvent => true;
+}
+```
+
+### :three: I use Unity Analytics to track other events, and I'd like to track "Scene visited" events.
+
+Please follow the instruction above on this page (note: Unity Analytics is deprecated and migration to UGS Analytics is recommended.)
