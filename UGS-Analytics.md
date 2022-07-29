@@ -3,7 +3,7 @@ Got a "Heads up!" warning and you ended up here? Scroll all the way down for you
 ```
 
 ## :warning: [NOTE] :warning:
-* This page describes the **new Unity Gaming Services (UGS) Analytics,** which has succeeded the legacy Unity Analytics (UA) in Oct. 2021.  
+* This page describes the **new Unity Gaming Services (UGS) Analytics,** which has succeeded the legacy Unity Analytics (UA) in June 2021.  
   * If you have made a new project after June 22nd, 2021, you are in the right place; please read on.  
   * If you have associated Unity Analytics before that, you may still be able to use the legacy UA, but note that [Unity will eventually shut down the legacy system](https://forum.unity.com/threads/unity-analytics-faqs.1186165/) and it is recommended that you migrate to UGS Analytics.  
     * For information about how to send legacy Unity Analytics events on Scene changes, refer to [this page](https://github.com/Clpsplug/UniSwitcher/wiki/Unity-Analytics).
