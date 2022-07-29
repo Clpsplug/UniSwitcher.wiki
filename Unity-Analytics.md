@@ -57,6 +57,8 @@ public class Scene: BaseScene, IReportable
 }
 ```
 
+---
+
 ## :question: I received a _"Heads up!"_ warning from this plugin, and was sent to this page. What is this?
 
 This plugin can send Analytics events to Unity Analytics when Scene transitions occur. 
