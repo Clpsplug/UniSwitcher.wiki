@@ -1,7 +1,8 @@
 ## :warning: [NOTE] :warning:
 This page describes the **legacy, deprecated Unity Analytics** that no longer accepts integration of new projects.  
-UniSwitcher was equipped with the ability to send the event for each completed screen transition by using the "ScreenVisit" event in the deprecated Unity Analytics event set. However, with the new Unity Gaming Service Analytics, such event name is no longer the standard.   
-Although UniSwitcher currently does not support the new Analytics, I'm investigating it. Unfortunately, there is no ETA for the official support for now.
+UniSwitcher was equipped with the ability to send the event for each completed screen transition by using the "ScreenVisit" event in the deprecated Unity Analytics event set. However, with the new Unity Gaming Service (UGS) Analytics, such event name is no longer the standard.  
+ 
+Although a pre-release, UniSwitcher 1.2.3 supports the new UGS Analytics. Please refer to [this page](UGS-Analytics) for information about tracking Scene changes by UniSwitcher by the new Analytics.
 
 ---
 
