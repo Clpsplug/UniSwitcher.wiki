@@ -18,13 +18,13 @@ The version that supports this behavior is 1.2.3, and it is a pre-release. Pleas
 
 
 
-
 Starting from Version 1.2.3, UniSwitcher supports the new Unity Gaming Services (UGS) Analytics.  
 With a little bit of coding, you can start recording the "Scene visited" events whenever a Scene transition occurs!  
 
 ## First thing first
 
-This page assumes that you have already set up your UGS Analytics. Please refer to the [official documentation](https://docs.unity.com/analytics/GetStarted.html) about how to do that.
+This page assumes that you have already *fully* set up your UGS Analytics. Please refer to the [official documentation](https://docs.unity.com/analytics/GetStarted.html) about how to do that.  
+Plus, [consider the opt-out solution for the users for GDPR/CCPA compliance](https://docs.unity.com/analytics/ComplyingWithGDPRandCCPA.html).
 
 ## What you need to do
 
