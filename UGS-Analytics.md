@@ -10,13 +10,6 @@ Got a "Heads up!" warning and you ended up here? Scroll all the way down for you
 
 ---
 
-## :warning: This feature is currently in BETA! :warning:
-
-The version that supports this behavior is 1.2.3, and it is a pre-release. Please proceed with caution when using this version as unexpected bugs may pop up.
-
----
-
-
 
 Starting from Version 1.2.3, UniSwitcher supports the new Unity Gaming Services (UGS) Analytics.  
 With a little bit of coding, you can start recording the "Scene visited" events whenever a Scene transition occurs!  
