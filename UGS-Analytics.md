@@ -25,11 +25,13 @@ There are several things you need to do in order to send "Scene visited" events 
 
 ### :one: Register a new Event type in your game dashboard
 
-Go to your project in the UGS dashboard. Navigate to Analytics > Event Manager, and "Add New" event type and property to be used for your "Scene visited" events.
-
-* The property type **must be String.**
-
-These names will be used later in your `BaseScene` class, so remember them.
+1. Go to your project in the UGS dashboard. 
+1. Navigate to Analytics > Event Manager.
+1. "Add New" custom event for your "Screen Visited" event.  
+   You may name it freely, but do remember the name. 
+1. "Assign Parameter" and "Add New Parameter" (from the dropdown) to be used for your "Scene visited" events.  
+   The property type **must be String.** Remember this name also.
+1. Go back to the Event Manager and "enable" (toggle "Enabled") the newly created custom event.
 
 ### :two: Add new members to the `BaseScene` extension (1/2)
 
