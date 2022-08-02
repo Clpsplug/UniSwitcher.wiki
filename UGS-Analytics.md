@@ -40,7 +40,8 @@ With the Analytics package, the `BaseScene` class will get two additional virtua
 ```csharp
 public abstract class BaseScene: IScene {
     public virtual string ScreenVisitEventName => null;
-    public virtual string ScreenVisitEventPropertyName => null;
+    // If 1.2.3~1.2.4, use ScreenVisitEventPropertyName
+    public virtual string ScreenVisitEventParameterName => null;
 }
 ```
 
@@ -50,7 +51,8 @@ You need to override these members in your `BaseScene` class so that it returns 
 public class MyScene: BaseScene {
     // Replace "screenVisit" and "screenName" according to your setup.
     public override string ScreenVisitEventName => "screenVisit";
-    public override string ScreenVisitEventPropertyName => "screenName";
+    // If 1.2.3~1.2.4, use ScreenVisitEventPropertyName
+    public override string ScreenVisitEventParameterName => "screenName";
 }
 ```
 
