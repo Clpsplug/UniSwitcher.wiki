@@ -1,6 +1,6 @@
-```
-Got a "Heads up!" warning and you ended up here? Scroll all the way down for your solution.
-```
+Got a "Heads up!" warning like this and you ended up here? Scroll all the way down for your solution.
+
+[![Image from Gyazo](https://i.gyazo.com/9333aed1e1ce47afca2df43bd68e61ee.png)](https://gyazo.com/9333aed1e1ce47afca2df43bd68e61ee)
 
 ## :warning: [NOTE] :warning:
 * This page describes the **new Unity Gaming Services (UGS) Analytics,** which has succeeded the legacy Unity Analytics (UA) in June 2021.  
@@ -103,6 +103,8 @@ If you have received a _"Heads up!"_ warning, check if you have followed the pre
 ---
 
 ## :question: I received a _"Heads up!"_ warning from this plugin, and was sent to this page. What is this?
+
+[![Image from Gyazo](https://i.gyazo.com/9333aed1e1ce47afca2df43bd68e61ee.png)](https://gyazo.com/9333aed1e1ce47afca2df43bd68e61ee)
 
 This plugin can send Analytics events to Unity Gaming Services when Scene transitions occur. 
 You received this message because UniSwitcher detected the "Analytics" package in your Unity project. 
