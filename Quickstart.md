@@ -24,23 +24,23 @@ After that, or if you already are using Zenject, start from here:
    The component comes pre-filled with the default implementations of UniSwitcher components.
 1. **Drag that component in the `Mono Installers` list in the `Project Context` component.**
 1. Copy the following into a new file. **This is where you write your Scene definitions!**
-  ```csharp
-  using UniSwitcher.Domain;
+    ```csharp
+    using UniSwitcher.Domain;
 
-  public class Scene: BaseScene
-  {
-      ///////////////////////////////////////
-      // WRITE YOUR SCENE DEFINITION HERE! //
-      ///////////////////////////////////////
+    public class Scene: BaseScene
+    {
+        ///////////////////////////////////////
+        // WRITE YOUR SCENE DEFINITION HERE! //
+        ///////////////////////////////////////
 
-      private Scene(string rawValue) : base(rawValue)
-      { }
-  }
-  ```
+        private Scene(string rawValue) : base(rawValue)
+        { }
+    }
+    ```
 1. In the file above, you will want to add the Scenes that are in your game like this; it should be a static property:
-  ```csharp
-  public static Scene FirstScene => new Scene("Assets/Scenes/SampleScene.unity");
-  ```
+    ```csharp
+    public static Scene FirstScene => new Scene("Assets/Scenes/SampleScene.unity");
+    ```
 
 # Change the Scene
 
