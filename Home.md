@@ -1,6 +1,6 @@
 # Welcome to the UniSwitcher wiki!
 
-This plugin is not a wrapper around Zenject's parameter propagation among scenes, but also a transition effect helper! 
+This plugin is not only a wrapper around Zenject's parameter propagation among scenes but also a transition effect helper! 
 With this plugin you can:
 
 * Define an entry point to a scene for better initialization handling than a bunch of `Start()`s across multiple `GameObject`s
