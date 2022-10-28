@@ -45,7 +45,7 @@ If you want to test a scene directly, use the `[InjectOptional]` attribute inste
 ## 🛑 I want to playtest the Scene directly, but it cannot run my scene initialization code!
 
 Some scenes may depend on the previous scene calling `PerformSceneTransition` into them and triggering `ISceneEntryPoint.Fire()`.
-However, it is impossible to enter Play Mode into such Scenes directly and expect `Fire()` to run.
+However, it is impossible to enter Play Mode into such Scenes directly while expecting `Fire()` to run.
 To force the initialization code to run, create a property with the type of marker class `StartedFromAnotherSceneMarker` to check if you are trying to playtest the Scene directly. 
 This property does NOT have to be defined in the `Switcher` class to function; it can be in other MonoBehaviours.
 
@@ -68,7 +68,7 @@ Add static members to it.
 
 ```csharp
 public Scene: BaseScene {
-  public Scene Scene1 => new Scene("Assets/path/to/scene.unity");
+  public static Scene Scene1 => new Scene("Assets/path/to/scene.unity");
   ...
 ```
 
