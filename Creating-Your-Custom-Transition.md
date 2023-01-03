@@ -26,8 +26,6 @@ In UniSwitcher, the Transition is defined in four states, which is defined in th
 |Out|This is where the next scene starts to appear below the transition screen.|
 
 ### How do the states change?
-(This diagram is here until GitHub Wiki supports mermaid notations)  
-![Diagram](https://mermaid.ink/img/pako:eNp90M9qwkAQBvBXGeYgCvoCKRSi8eCppQZ6yHqYZifJUDNrN7uUoL57E_9gL-1tGL758TFHLJ1lTLDau--yIR8gz4wCpMUbk-13sFg8nwzmnrSTIE4h91LX7NnCRw-v7Cvn223Jyo_MdGbwBMtio7vRWt6QyVd04ekXJXpdAam0dFlVotI1bEdgVbyThAuxuhGb7nGe7ofObKczmEzg0gDWGnx_cKLhDnXgo6poPYJZ8RKvXvZXJRfDv51SnGPLviWxw9eOo2UwNNyywWQYLflPg0bPQy4eLAVeWwnOY1LRvuM5Ugxu22uJSfCR76FMqPbU3lLnH0R1jUI)
 ```mermaid
 flowchart TD
   A[Ready] -->|"Transition Triggered by PerformSceneTransition()"| B[In]
