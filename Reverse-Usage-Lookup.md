@@ -11,6 +11,8 @@ Call `PerformSceneTransition` on `ChangeScene`. You need to add your scene defin
  PerformSceneTransition(ChangeScene(Scene.FirstScene));
 ```
 
+----
+
 ## ➕ Additively load a scene
 
 Call `PerformSceneTransition` on `AddScene`. You need to add your scene definition to your `BaseScene` implementation:
@@ -18,6 +20,8 @@ Call `PerformSceneTransition` on `AddScene`. You need to add your scene definiti
 ```csharp
 PerformSceneTransition(AddScene(Scene.SecondScene));
 ```
+
+----
 
 ## 🔢 Pass a value to the destination scene
 
@@ -30,6 +34,8 @@ PerformSceneTransition(AddScene(Scene.NextScene, new YourRandomData(12345)));
 [Inject] private YourRandomData _data;
 ```
 
+----
+
 ## 🛑 I want to enter Play Mode directly, but the Scene crashes b/c it is missing the required data from another Scene!
 
 If you directly enter Play Mode into a Scene that requires data from another Scene, you may experience an immediate crash.  
@@ -41,6 +47,8 @@ If you want to test a scene directly, use the `[InjectOptional]` attribute inste
 // You'll want to provide your test data somewhere instead.
 [InjectOptional] private YourRandomData _data;
 ```
+
+----
 
 ## 🛑 I want to playtest the Scene directly, but it cannot run my scene initialization code!
 
@@ -62,6 +70,8 @@ _marker.HasStartedByAnotherScene()
 
 `false` from this method means that this is the first Scene in that Play Mode session. If you get `false,` you should manually run the initialization code for that Scene, should there be any.
 
+----
+
 ## ✏️ How do I add scene definitions to my `BaseScene` implementation?
 
 Add static members to it.
@@ -80,6 +90,8 @@ If you want to specify the scene path in full, add a `Create` method; we made th
   }
 ```
 
+----
+
 ## ✨ Transition to the next Scene with a transition effect
 
 For this to work, you must have a transition effect installed.  
@@ -97,12 +109,16 @@ PerformSceneTransition(
 );
 ```
 
+----
+
 ## 🔄 Show a Progress Bar
 
 For this to work, you must [implement a progress bar using `ProgressDisplayController,`](../Display-Progress-Bar)  
 which must be referenced from the `Switcher`'s `sceneProgressBarController.`
 
 As long as it is referenced from the `Switcher,` the progress bar will automatically appear for all the transitions.
+
+----
 
 ## 🛑 My progress bar is showing even on Additive scene load, and I don't want it
 
@@ -114,6 +130,8 @@ PerformSceneTransition(
         .HideProgressBar()
 );
 ```
+
+----
 
 ## ⌚ I want to delay the transition after triggering it
 
@@ -130,6 +148,8 @@ PerformSceneTransition(
 > The interval you specify is the one between the time of triggering `PerformSceneTransition`  
 > and the start of your transition effect, not the actual scene switch.
 
+----
+
 ## ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
 
 You can try implementing your initialization code in `Switcher` as an `async` function and `await WaitForTransitionReady().`  
@@ -138,12 +158,24 @@ Unfortunately, this must be done in your `Switcher` class implementation.
 
 ```csharp
 public class Controller: Switcher {
+    // Suppose this is called during ISceneEntryPoint.Fire()
     public async UniTask EntryPoint() {
+        // DO call WaitForTransitionReady() _outside_ of the entry point call chain. See note below.
+        Animate().Forget();
+    }
+    
+    public async UniTask Animate() {
         await WaitForTransitionReady();
         // Place animation code and whatnot - it won't be run until the transition is ready.
     }
 }
 ```
+
+> ⚠️ **WARNING**  
+> Do **NOT** use this method under the call chain of `ISceneEntryPoint.Fire()` as **it would cause a deadlock!!!**  
+> You probably want to create another async function and then call it with the `.Forget()` method, just like the example above.
+
+----
 
 ## ⚠️ I want to suppress warnings on `PerformSceneTransition`!
 
