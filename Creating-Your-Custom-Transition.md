@@ -32,6 +32,7 @@ flowchart TD
   B -->|"&quot;Transition in&quot; animation finished"| C[Wait]
   C -->|"IsTransitionAllowed() && Scene Entrypoint finishes running"| D[Out]
   D -->|"&quot;Transition out&quot; animation finished"| A
+  A -->|"ForceTransitionWait()"| C
 ```
 
 The transition effect **must** be able to handle those states correctly.  
@@ -118,8 +119,11 @@ if (stateHash == Animator.StringToHash("Base Layer.TransitionIn")) {
 
 #### When is it called?
 Called for a rare case where you want to force the transition state to the `Wait` state.  
+When this is called, the transition object should switch to the `Wait` state by either:
+1. jumping to the `Wait` state' visual immediately,
+2. playing a dedicated animation that still ends up looking like the `Wait` state's visual, or
+3. playing the `TransitionIn` animation to go to the `Wait` state like normal.
 
 > **[TIP]**  
-> You could create a transition in your Animator to handle this case,  
-> but this is only called when `Switcher.ForceTransitionWait`.  
+> This is only called when you call `Switcher.ForceTransitionWait`.  
 > If you are not using that, you can implement this method as a no-op.
