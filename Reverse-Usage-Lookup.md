@@ -1,5 +1,5 @@
 First thing first, **[follow the quickstart](Quickstart);** The quickstart gets you ready to use UniSwitcher.  
-If you have trouble, check if you have followed everything on the instructions. 
+If you have trouble, check if you have followed everything in the instructions. 
 
 This page assumes you have done that, and your `IScene` implementation is called `Scene` in your project.
 
@@ -150,7 +150,7 @@ PerformSceneTransition(
 
 ----
 
-## ⌚ I want for the animation/process or whatever to wait before the scene transition ends!
+## ⌚ I want the animation/process or whatever to wait for the scene transition to end!
 
 You can try implementing your initialization code in `Switcher` as an `async` function and `await WaitForTransitionReady().`  
 It will pause the execution of your method until the transition is complete.
