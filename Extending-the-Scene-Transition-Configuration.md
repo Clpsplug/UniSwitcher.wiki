@@ -1,4 +1,4 @@
-You mcan extend the `Switcher.SceneTransitionConfiguration` class.  
+You can extend the `Switcher.SceneTransitionConfiguration` class.  
 
 ## Why?
 
@@ -15,7 +15,7 @@ You want to check the type and downcast the extended configuration like so (note
 
 ```csharp
 if (config is ExtendedConfig exConfig) {
-  // use exConfig to trigger something
+  // Use exConfig to trigger something
 }
 ```
 
